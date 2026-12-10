@@ -18,7 +18,7 @@ command -v lazbuild >/dev/null 2>&1 || { echo "lazbuild is required" >&2; exit 2
 project="MEGA12.1-source/PHgoRuntime/mega-phgo-runtime.lpi"
 output_dir="dist/$platform"
 mkdir -p "$output_dir"
-lazbuild "$project" --build-mode=Release
+lazbuild "$project" --build-mode=Release --widgetset=nogui
 
 binary="MEGA12.1-source/PHgoRuntime/lib/x86_64-linux/mega-phgo-runtime"
 if [ ! -x "$binary" ]; then
