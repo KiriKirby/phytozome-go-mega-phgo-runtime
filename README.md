@@ -12,16 +12,18 @@ This repository contains the PHgo-maintained command-line runtime based on MEGA 
 
 ## Build on Linux
 
-Install Free Pascal and Lazarus with the LCL no-GUI interface. Then run:
+Install Free Pascal and Lazarus with the LCL no-GUI interface, plus `git`, `curl`, `g++`, `make`, and Python 3. Then run:
 
 ```sh
 ./build-runtime.sh linux-amd64
+./build-muscle-linux.sh
+./package-runtime.sh linux-amd64
 ```
 
-The executable is written to `dist/linux-amd64/mega-phgo-runtime`. Run it with `--phgo-runtime-probe` to confirm the PHgo runtime build. Release packaging must also place the runtime-owned MUSCLE binary beside it as `muscleUnix64.exe` and verify both files before creating the archive.
+The runtime executable is written to `dist/linux-amd64/mega-phgo-runtime`; the pinned MUSCLE 5.3 build is written beside it as `muscleUnix64.exe`. The build uses a generic x86-64 target so it can run on Linux amd64 systems with older CPUs than the build host. Packaging runs the PHgo runtime probe, checks the MUSCLE version, writes `mega-phgo-runtime_linux_amd64.tar.gz`, and records its SHA-256 in `SHA256SUMS.txt`.
 
 The PHgo runtime is a GPLv3 derivative of MEGA. `LICENSE-MEGA.txt` contains the MEGA license; preserve its notices and include the corresponding source when distributing binaries. PHgo-specific modifications remain attributable in the source history and patch records.
 
 ## Releases
 
-Releases are immutable component versions consumed by the main application's pinned component manifest. Each release must contain platform archives and `SHA256SUMS.txt`; the main application must verify hashes before staging an archive. Component-specific changes and build notes belong in this repository. The project-wide component map is [here](https://github.com/KiriKirby/phytozome-go/blob/master/docs/components/README.md).
+Releases are immutable component versions consumed by the main application's pinned component manifest. Linux MUSCLE source is pinned at `rcedgar/muscle` commit `29aa0671d0e46c862457749c7f2d87f29007b8eb`; the build generator is pinned at `rcedgar/vcxproj_make` commit `806d016`. Each release must contain platform archives and `SHA256SUMS.txt`; the main application must verify hashes before staging an archive. Component-specific changes and build notes belong in this repository. The project-wide component map is [here](https://github.com/KiriKirby/phytozome-go/blob/master/docs/components/README.md).
