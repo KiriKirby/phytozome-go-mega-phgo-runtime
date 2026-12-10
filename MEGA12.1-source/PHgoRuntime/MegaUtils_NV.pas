@@ -22,6 +22,9 @@ type
     procedure Execute; override;
     procedure StartExecute; virtual;
     procedure EndExecute; virtual;
+    {$IFNDEF MSWINDOWS}
+    procedure UpdatePeakMemUsage;
+    {$ENDIF}
     function AnalysisDescription: String; virtual;
   public
     SkipSummaryUpdate: Boolean;
@@ -98,6 +101,23 @@ begin
   if RunningThreadCount > 0 then
     Dec(RunningThreadCount);
 end;
+
+{$IFNDEF MSWINDOWS}
+procedure TMEGAThread.UpdatePeakMemUsage;
+var
+  memUsed: QWord;
+  hs: TFPCHeapStatus;
+begin
+  try
+    PeakMemoryCS.Acquire;
+    hs := GetFPCHeapStatus;
+    memUsed := hs.MaxHeapUsed;
+    PeakMemoryUsedByMega := PeakMemoryUsedByMega + memUsed;
+  finally
+    PeakMemoryCS.Release;
+  end;
+end;
+{$ENDIF}
 
 function TMEGAThread.AnalysisDescription: String;
 begin
