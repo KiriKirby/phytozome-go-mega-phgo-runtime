@@ -1,0 +1,4 @@
+MEGA12.1-source/PHgoRuntime/lib/
+dist/
+*.lps
+*.compiled
